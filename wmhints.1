@@ -1,0 +1,86 @@
+.TH WMHINTS 1 "March 2026" "wmhints 0.2.0" "User Commands"
+.SH NAME
+wmhints \- inspect and modify Motif window manager decoration hints
+.SH SYNOPSIS
+.B wmhints
+.RI -w " WINDOW-ID"
+[
+.I OPTIONS
+] [
+.I decorations ...
+]
+.SH DESCRIPTION
+.B wmhints
+is a small X11 utility to inspect and modify Motif window manager decoration
+hints (borders, titlebar, menu, minimize/maximize buttons, etc.) on an
+existing top\-level window.
+.PP
+You must specify the target window id with
+.BR -w .
+Window ids can be given either in hexadecimal (for example 0x123456) or
+decimal form.
+.SH OPTIONS
+.TP
+.BR -w ", " --window " " \fIWINDOW-ID\fR
+Specify the target window id. This option is mandatory.
+.TP
+.BR -s ", " --set
+Set the decoration hints to the given set (default mode).
+.TP
+.BR -c ", " --clear
+Clear the given decorations from the current set.
+.TP
+.BR -t ", " --toggle
+Toggle the given decorations.
+.TP
+.BR -f ", " --force
+Force overwriting existing files (forwarded to the underlying bas utilities).
+.TP
+.BR -q ", " --quiet
+Show less verbose output.
+.TP
+.BR -v ", " --verbose
+Show more verbose output.
+.TP
+.BR --version
+Show version information and exit.
+.SH DECORATIONS
+The following decoration keywords are understood:
+.TP
+.B border
+Window border.
+.TP
+.B decorations
+All decorations.
+.TP
+.B menu
+Window menu.
+.TP
+.B minimize
+Minimize button.
+.TP
+.B maximize
+Maximize button.
+.TP
+.B resizeh
+Resizable border.
+.TP
+.B title
+Titlebar.
+.SH EXAMPLES
+Remove the titlebar and borders:
+.PP
+.nf
+wmhints -w 0x123456 -c border title
+.fi
+.PP
+Toggle all decorations:
+.PP
+.nf
+wmhints -w 0x123456 -t decorations
+.fi
+.SH SEE ALSO
+.BR window-decorations (1)
+.SH AUTHOR
+Written by Lenik (谢继雷) and contributors.
+

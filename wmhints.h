@@ -1,6 +1,8 @@
 #ifndef __WMHINTS_H
 #define __WMHINTS_H
 
+#include <X11/Xlib.h>
+
 typedef struct {
     unsigned long flags;
     unsigned long functions;

@@ -2,11 +2,14 @@ Source: wmhints
 Section: x11
 Priority: optional
 Maintainer: Lenik (谢继雷) <lenik@bodz.net>
-Build-Depends: 
-    gcc,
+Build-Depends:
+    debhelper-compat (= 13),
+    meson,
+    ninja-build,
     pkg-config,
     libx11-dev,
-    debhelper-compat (= 13)
+    libglib2.0-dev,
+    libbas-c-dev (>= 1.0.0)
 Standards-Version: 4.1.3
 Homepage: http://uni.bodz.net/x11/wmhints
 Vcs-Git: git://git.bodz.net/uni.git
@@ -14,8 +17,8 @@ Vcs-Browser: http://git.bodz.net/uni/x11/wmhints
 
 Package: wmhints
 Architecture: any
-Depends: 
-    libbas-c,
+Depends:
+    libbas-c1,
     libx11-6,
     ${shlibs:Depends}, ${misc:Depends}
 Description: Utility to access/modify window hints flags.

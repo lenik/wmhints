@@ -1,4 +1,10 @@
-window-decorations
-wmhints
-wmhints.c
+debian/.debhelper
+debian/*wmhints*/
+debian/*-build-stamp
+debian/*.substvars
+debian/files
+debian/source/
+
+# fs problem
+/.cache/
 

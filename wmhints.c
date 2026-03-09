@@ -7,14 +7,17 @@
 #include <string.h>
 #include <X11/Xlib.h>
 
-#include <bas/cli.h>
-#include <bas/file.h>
+#include <base/stdio.h>
+#include <cli/program.h>
+#include <base/str.h>
+#include <io/file.h>
+#include <log/log.h>
 
 #include "config.h"
 #include "wmhints.h"
 
 static GOptionEntry options[] = {
-    OPTARG('w', "window", "Specify the window id"),
+    OPTARG('w', "window", "Specify the window id", "WINDOW-ID"),
     OPTION('s', "set", "Set hints"),
     OPTION('c', "clear", "Clear hints"),
     OPTION('t', "toggle", "Toggle hints"),
@@ -24,7 +27,7 @@ static GOptionEntry options[] = {
     OPTION('v', "verbose", "Show more verbose info"),
     OPTION(0, "version", "Show version info"),
 
-    { NULL },
+    OPTZ,
 };
 
 char opt_mode = 's';
@@ -67,7 +70,7 @@ gboolean parse_option(const char *_opt, const char *val,
         if (shortopt || streq(opt, "window")) {
             window = (Window) strtol(val, NULL, 0);
             if (window == 0) {
-                error("Invalid window id: %s\n", val);
+                errorf("Invalid window id: %s\n", val);
                 return false;
             }
             return true;
@@ -152,7 +155,7 @@ int main(int argc, char **argv) {
 
     display = XOpenDisplay(NULL);
     if (display == NULL) {
-        error("Can't open display.");
+        errorf("Can't open display.");
         return 1;
     }
     
@@ -166,7 +169,7 @@ int main(int argc, char **argv) {
         argv++;
 
         char *expr = *argv;
-        int len = strlen(expr);
+        // int len = strlen(expr);
 
         expr = trim(expr);
         bool defined = false;
@@ -206,7 +209,7 @@ int main(int argc, char **argv) {
         } /* switch expr */
 
         if (! defined) {
-            fprintf(stderr, "undefined symbol %s %d %d.", expr, decorations, true);
+            fprintf(stderr, "undefined symbol %s %ld %d.", expr, decorations, true);
             exitCode = 1;
             break;
         }

@@ -1,0 +1,27 @@
+.TH WINDOW-DECORATIONS 1 "March 2026" "wmhints 0.2.0" "User Commands"
+.SH NAME
+window-decorations \- toggle Motif window manager decorations on a window
+.SH SYNOPSIS
+.B window-decorations
+.I WINDOW-ID
+.SH DESCRIPTION
+.B window-decorations
+is a simple helper built on top of the same Motif window manager hints used
+by
+.BR wmhints (1).
+It toggles all decorations (titlebar, borders, etc.) on or off for a single
+top\-level X11 window.
+.PP
+The window id can be given in hexadecimal (for example 0x123456) or decimal
+form.
+.SH EXAMPLES
+Toggle decorations for a window:
+.PP
+.nf
+window-decorations 0x123456
+.fi
+.SH SEE ALSO
+.BR wmhints (1)
+.SH AUTHOR
+Written by Lenik (谢继雷) and contributors.
+
